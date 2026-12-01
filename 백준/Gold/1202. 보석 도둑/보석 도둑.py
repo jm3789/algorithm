@@ -1,40 +1,30 @@
 import heapq
-import bisect
 import sys
 
 input = sys.stdin.readline
 
 N, K = map(int, input().split())
 
-pq = []
-
+jewels = []
 for i in range(N):
     m ,v = map(int, input().split())
-    # 가격 순으로 정렬
-    heapq.heappush(pq, (-v, m))
+    jewels.append((m, v))
+jewels.sort()  # 무게 -> 가격 순으로 정렬
 
 bags = []
 for _ in range(K):
     bags.append(int(input()))
-
 bags.sort()
 
 answer = 0
-parents = [i for i in range(len(bags)+1)]
+idx = 0
+pq = []
 
-def find(x):
-    while parents[x] != x:
-        parents[x] = parents[parents[x]]
-        x = parents[x]
-    return x
-
-while pq and bags:
-    v, m = heapq.heappop(pq)
-    v = -v
-    idx = bisect.bisect_left(bags, m)
-    idx = find(idx)
-    if idx < len(bags):
-        answer += v
-        parents[idx] = find(idx+1)
+for bag in bags:
+    while idx < len(jewels) and jewels[idx][0] <= bag:
+        heapq.heappush(pq, -jewels[idx][1])
+        idx += 1
+    if pq:
+        answer += (-1) * heapq.heappop(pq)
 
 print(answer)
