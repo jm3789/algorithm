@@ -7,10 +7,11 @@ N = int(input())
 sosu = [True for _ in range(N+1)]
 sosu[0] = False
 sosu[1] = False
-for i in range(2, N+1):
+
+for i in range(2, int(N**0.5)+1):
     num = i
     if sosu[num] is False: continue
-    num += i
+    num *= num
     while num < N+1:
         sosu[num] = False
         num += i
